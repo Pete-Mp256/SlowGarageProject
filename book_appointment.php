@@ -1,9 +1,5 @@
 <?php
-/**
- * PHP Form Processing
- * Receives the booking form via POST, validates it server-side,
- * and inserts it into the database using a prepared MySQLi statement.
- */
+
 require_once 'includes/auth.php';
 require_once 'includes/db_connect.php';
 require_login();
@@ -26,7 +22,7 @@ $notes          = trim($_POST['notes'] ?? '');
 
 $errors = [];
 
-// ---- Server-side validation (mirrors the client-side JS validation) ----
+
 if ($car_make === '')     $errors[] = "Car make is required.";
 if ($car_model === '')    $errors[] = "Car model is required.";
 if ($plate_number === '') $errors[] = "Plate number is required.";
@@ -48,14 +44,14 @@ if ($preferred_time === '') {
 }
 
 if (!empty($errors)) {
-    // Send the errors back to the dashboard via the session so they can be displayed
+    
     $_SESSION['booking_errors'] = $errors;
     $_SESSION['old_booking'] = $_POST;
     header("Location: dashboard.php#book");
     exit();
 }
 
-// ---- Insert into database (prepared statement -> MySQLi) ----
+
 $stmt = $conn->prepare(
     "INSERT INTO appointments
         (user_id, car_make, car_model, plate_number, service_type, preferred_date, preferred_time, notes)

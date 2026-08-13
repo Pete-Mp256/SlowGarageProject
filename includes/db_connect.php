@@ -1,8 +1,5 @@
 <?php
-/**
- * MySQLi Database Connection
- * Update these credentials if your XAMPP MySQL setup differs.
- */
+
 $DB_HOST = "localhost";
 $DB_USER = "root";
 $DB_PASS = "";

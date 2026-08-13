@@ -6,13 +6,13 @@ require_login();
 $user_id   = $_SESSION['user_id'];
 $user_name = $_SESSION['user_name'];
 
-// ---- Pull one-time booking feedback from session (set by book_appointment.php) ----
+
 $booking_errors  = $_SESSION['booking_errors']  ?? [];
 $booking_success = $_SESSION['booking_success'] ?? '';
 $old = $_SESSION['old_booking'] ?? [];
 unset($_SESSION['booking_errors'], $_SESSION['booking_success'], $_SESSION['old_booking']);
 
-// ---- DATA RETRIEVAL: fetch this user's appointments, most recent first ----
+
 $stmt = $conn->prepare(
     "SELECT id, car_make, car_model, plate_number, service_type, preferred_date, preferred_time, status, created_at
      FROM appointments WHERE user_id = ? ORDER BY preferred_date DESC, preferred_time DESC"
@@ -160,7 +160,7 @@ $completed_count = count(array_filter($appointments, fn($a) => $a['status'] === 
         </aside>
     </div>
 
-    <!-- ================= DATA DISPLAY: retrieved appointments ================= -->
+    
     <section class="tickets-section">
         <div class="page-head">
             <div>

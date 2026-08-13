@@ -1,13 +1,6 @@
--- ============================================
--- Garage Service Booking System - Database Schema
--- Import this file in phpMyAdmin, or run:
---   mysql -u root -p < garage_db.sql
--- ============================================
-
 CREATE DATABASE IF NOT EXISTS garage_db;
 USE garage_db;
 
--- ---------- Users ----------
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -17,7 +10,6 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ---------- Appointments ----------
 CREATE TABLE IF NOT EXISTS appointments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -33,6 +25,3 @@ CREATE TABLE IF NOT EXISTS appointments (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------- Optional: a demo account (password is "password123") ----------
--- INSERT INTO users (full_name, email, phone, password)
--- VALUES ('Demo User', 'demo@garage.com', '0700000000', '$2y$10$examplehashreplaceafterregistering');

@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password  = $_POST['password'] ?? '';
     $confirm   = $_POST['confirm_password'] ?? '';
 
-    // ---- Server-side validation (backup to JS validation) ----
+    
     if ($full_name === '') $errors[] = "Full name is required.";
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "A valid email is required.";
     if (!preg_match('/^[0-9+ ]{7,15}$/', $phone)) $errors[] = "A valid phone number is required.";
