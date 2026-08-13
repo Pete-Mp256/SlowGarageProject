@@ -1,0 +1,566 @@
+/* ==========================================================
+   TORQUE — Garage Service Booking System
+   Design system: workshop ticket / service-bay aesthetic
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    /* Palette */
+    --charcoal:      #1B1E24;
+    --charcoal-light: #262A33;
+    --panel:         #2E333D;
+    --steel:         #3E5C76;
+    --amber:         #E8862B;
+    --amber-light:   #F5A855;
+    --cream:         #F5F3EE;
+    --paper:         #FFFFFF;
+    --success:       #4C9A6A;
+    --danger:        #D65A4A;
+    --muted:         #8A8F98;
+    --border:        #E4E0D8;
+
+    /* Type */
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+
+    /* Layout */
+    --radius: 10px;
+    --shadow-sm: 0 2px 8px rgba(27, 30, 36, 0.08);
+    --shadow-md: 0 8px 24px rgba(27, 30, 36, 0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--charcoal);
+}
+
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--amber);
+    display: inline-block;
+}
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+.btn {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--amber);
+    color: var(--charcoal);
+}
+.btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--charcoal);
+    color: var(--charcoal);
+}
+.btn-outline:hover { background: var(--charcoal); color: var(--cream); }
+
+.btn-danger {
+    background: transparent;
+    border: 2px solid var(--danger);
+    color: var(--danger);
+    padding: 8px 16px;
+    font-size: 0.78rem;
+}
+.btn-danger:hover { background: var(--danger); color: var(--paper); }
+
+.btn-block { width: 100%; }
+
+/* ==========================================================
+   AUTH PAGES (login / register) — split panel layout
+   ========================================================== */
+.auth-wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+.auth-brand {
+    flex: 1 1 42%;
+    background: var(--charcoal);
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(232, 134, 43, 0.16), transparent 45%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 14px);
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+}
+
+.auth-brand-top .logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.auth-brand-top .logo span { color: var(--amber); }
+
+.auth-brand-mid h1 {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    color: var(--paper);
+    margin-bottom: 18px;
+}
+.auth-brand-mid p {
+    color: var(--muted);
+    max-width: 380px;
+    font-size: 0.98rem;
+}
+
+.auth-brand-bottom {
+    display: flex;
+    gap: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+}
+.auth-stat .num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--amber);
+    display: block;
+}
+.auth-stat .label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.auth-form-side {
+    flex: 1 1 58%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background: var(--cream);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card h2 {
+    font-size: 1.9rem;
+    margin-bottom: 6px;
+}
+.auth-card .sub {
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+}
+
+.field {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+}
+
+.field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+}
+
+.field input,
+.field select,
+.field textarea {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    padding: 13px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--charcoal);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(232, 134, 43, 0.18);
+}
+
+.field textarea { resize: vertical; min-height: 80px; }
+
+.field .error-msg {
+    font-size: 0.78rem;
+    color: var(--danger);
+    min-height: 16px;
+    font-family: var(--font-mono);
+}
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+    border-color: var(--danger);
+}
+
+.field.valid input,
+.field.valid select,
+.field.valid textarea {
+    border-color: var(--success);
+}
+
+.field-row {
+    display: flex;
+    gap: 14px;
+}
+.field-row .field { flex: 1; }
+
+.password-wrap { position: relative; }
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 38px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+.strength-meter {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+}
+.strength-meter span {
+    height: 4px;
+    flex: 1;
+    background: var(--border);
+    border-radius: 2px;
+    transition: background 0.2s ease;
+}
+
+.auth-switch {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+.auth-switch a { color: var(--amber); font-weight: 600; }
+
+.alert {
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.alert-success { background: #E6F4EA; color: #2C6E49; border: 1px solid #B7DEC2; }
+.alert-error   { background: #FBEAE7; color: #A63A2A; border: 1px solid #F0C3BB; }
+
+/* ==========================================================
+   DASHBOARD LAYOUT
+   ========================================================== */
+.topbar {
+    background: var(--charcoal);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+}
+.topbar .logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+}
+.topbar .logo span { color: var(--amber); }
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.topbar-user {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+.topbar-user strong { color: var(--cream); }
+
+.shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+.page-head h1 { font-size: 2rem; margin-top: 6px; }
+
+/* Stat cards */
+.stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+.stat-card {
+    flex: 1 1 200px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--amber);
+}
+.stat-card .num {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+}
+.stat-card .label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+/* Two column: booking form + info panel */
+.dash-grid {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+.panel {
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 32px;
+}
+.booking-panel { flex: 1 1 480px; }
+.services-panel { flex: 1 1 320px; }
+
+.panel h2 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+}
+.panel .panel-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+}
+
+.service-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+.service-list li:last-child { border-bottom: none; }
+.service-list .tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    background: var(--charcoal);
+    color: var(--amber);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* ==========================================================
+   APPOINTMENT TICKET CARDS (signature element)
+   ========================================================== */
+.tickets-section { margin-top: 48px; }
+.tickets-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.ticket {
+    flex: 1 1 300px;
+    max-width: 360px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.ticket-head {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ticket-head .ticket-id {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--amber);
+}
+.ticket-head .car {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 1.05rem;
+}
+
+/* perforated edge between head and body */
+.ticket-perf {
+    height: 0;
+    border-top: 2px dashed var(--border);
+    position: relative;
+}
+.ticket-perf::before, .ticket-perf::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 16px;
+    height: 16px;
+    background: var(--cream);
+    border-radius: 50%;
+}
+.ticket-perf::before { left: -8px; }
+.ticket-perf::after { right: -8px; }
+
+.ticket-body { padding: 18px 20px; }
+.ticket-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 6px 0;
+    color: var(--charcoal);
+}
+.ticket-row .k {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.status-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+.status-Pending     { background: #FBF0DC; color: #9C6B15; }
+.status-Confirmed   { background: #DCEBF5; color: #2A6592; }
+.status-In.Progress,
+.status-In-Progress { background: #E6E0F8; color: #5D3FBF; }
+.status-Completed   { background: #E6F4EA; color: #2C6E49; }
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    background: var(--paper);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+}
+.empty-state h3 { color: var(--charcoal); margin-bottom: 8px; }
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+@media (max-width: 900px) {
+    .auth-wrap { flex-direction: column; }
+    .auth-brand { padding: 32px; }
+    .auth-brand-bottom { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+    .topbar { padding: 16px 20px; flex-direction: column; gap: 12px; }
+    .shell { padding: 28px 16px 60px; }
+    .field-row { flex-direction: column; }
+    .panel { padding: 22px; }
+}
+
+/* Toast */
+#toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 14px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 4px solid var(--amber);
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 999;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
